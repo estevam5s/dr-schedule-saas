@@ -16,11 +16,11 @@ const client =
   globalForDb.client ??
   postgres(process.env.DATABASE_URL!, {
     prepare: false,
-    max: 1,
+    max: 5,
     idle_timeout: 20,
     connect_timeout: 15,
   });
 
-if (process.env.NODE_ENV !== "production") globalForDb.client = client;
+globalForDb.client = client;
 
 export const db = drizzle(client, { schema });
