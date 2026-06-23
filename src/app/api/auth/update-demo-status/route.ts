@@ -18,9 +18,9 @@ export async function POST(request: NextRequest) {
 
     const { isDemoUser } = await request.json();
 
-    // Definir data de fim do período de teste (30 dias a partir de agora)
+    // Definir data de fim do período de teste (7 dias a partir de agora)
     const demoTrialEndsAt = isDemoUser
-      ? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) // 30 dias
+      ? new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) // 7 dias
       : null;
 
     // Atualizar o campo isDemoUser e demoTrialEndsAt do usuário

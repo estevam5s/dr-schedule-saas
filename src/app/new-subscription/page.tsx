@@ -33,9 +33,9 @@ export default async function Home() {
         <p className="mb-6 text-xl text-gray-600">
           {isDemoUser ? (
             <>
-              Você já experimentou nossa plataforma por {30 - daysRemaining}{" "}
-              dias. Para continuar aproveitando todos os benefícios, escolha um
-              plano que se adapte às suas necessidades.
+              Seu período de teste de 7 dias terminou. Para continuar
+              aproveitando todos os benefícios, escolha um plano que se adapte
+              às suas necessidades.
             </>
           ) : (
             <>

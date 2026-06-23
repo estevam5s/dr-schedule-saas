@@ -52,7 +52,12 @@ const LoginForm = () => {
       },
       {
         onSuccess: () => {
-          router.push("/dashboard");
+          const admins = (process.env.NEXT_PUBLIC_ADMIN_EMAILS || "")
+            .split(",")
+            .map((s) => s.trim().toLowerCase())
+            .filter(Boolean);
+          const isAdmin = admins.includes(values.email.trim().toLowerCase());
+          router.push(isAdmin ? "/admin" : "/dashboard");
         },
         onError: () => {
           toast.error("E-mail ou senha inválidos.");

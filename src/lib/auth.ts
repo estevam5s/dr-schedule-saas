@@ -21,6 +21,24 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
     },
   },
+  databaseHooks: {
+    user: {
+      create: {
+        // Todo novo usuário entra no plano gratuito com 7 dias de teste.
+        // Após o período, sem plano pago, as rotas ficam restritas (mustHavePlan).
+        before: async (user) => {
+          const TRIAL_DAYS = 7;
+          return {
+            data: {
+              ...user,
+              isDemoUser: true,
+              demoTrialEndsAt: new Date(Date.now() + TRIAL_DAYS * 24 * 60 * 60 * 1000),
+            },
+          };
+        },
+      },
+    },
+  },
   plugins: [
     customSession(async ({ user, session }) => {
       // TODO: colocar cache

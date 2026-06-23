@@ -84,8 +84,8 @@ const SignUpForm = () => {
             <CardTitle>Criar conta</CardTitle>
             <CardDescription>
               {isDemo
-                ? "Crie uma conta gratuita para testar nossa plataforma por 30 dias."
-                : "Crie uma conta para continuar."}
+                ? "Crie sua conta gratuita — 7 dias de teste, sem cartão."
+                : "Crie sua conta. Você ganha 7 dias de teste grátis."}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
