@@ -37,7 +37,9 @@ export async function GET(req: Request) {
         (select count(*) from ${patientsTable}) as patients,
         (select count(*) from ${appointmentsTable}) as appointments
     `);
-    const c = (countsRes.rows?.[0] ?? {}) as Record<string, number | string>;
+    // postgres.js: db.execute() retorna as linhas direto (array), não { rows }
+    const rows = countsRes as unknown as Array<Record<string, number | string>>;
+    const c = rows?.[0] ?? {};
     const num = (v: number | string | undefined) => Number(v ?? 0);
     const users = { c: num(c.users) };
     const clinics = { c: num(c.clinics) };
