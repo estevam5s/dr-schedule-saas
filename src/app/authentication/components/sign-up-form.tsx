@@ -55,24 +55,30 @@ const SignUpForm = () => {
       localStorage.setItem("isDemoUser", "true");
     }
 
-    await authClient.signUp.email(
-      {
+    // Retry transparente em erros de servidor (cold-start do banco).
+    let lastStatus = 0;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { error } = await authClient.signUp.email({
         email: values.email,
         password: values.password,
         name: values.name,
-      },
-      {
-        onSuccess: () => {
-          router.push("/dashboard");
-        },
-        onError: (ctx) => {
-          if (ctx.error.code === "USER_ALREADY_EXISTS") {
-            toast.error("E-mail já cadastrado.");
-            return;
-          }
-          toast.error("Erro ao criar conta.");
-        },
-      },
+      });
+      if (!error) {
+        router.push("/dashboard");
+        return;
+      }
+      if (error.code === "USER_ALREADY_EXISTS") {
+        toast.error("E-mail já cadastrado.");
+        return;
+      }
+      lastStatus = error.status ?? 0;
+      if (lastStatus && lastStatus < 500 && lastStatus !== 0) break;
+      await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
+    }
+    toast.error(
+      lastStatus >= 500
+        ? "Instabilidade momentânea. Tente novamente em instantes."
+        : "Erro ao criar conta.",
     );
   }
 

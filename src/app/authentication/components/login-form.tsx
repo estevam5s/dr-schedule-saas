@@ -45,24 +45,32 @@ const LoginForm = () => {
   });
 
   const handleSubmit = async (values: z.infer<typeof loginSchema>) => {
-    await authClient.signIn.email(
-      {
+    // Retry transparente: erros de servidor (500) por cold-start do banco
+    // são re-tentados automaticamente antes de mostrar erro ao usuário.
+    let lastStatus = 0;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { error } = await authClient.signIn.email({
         email: values.email,
         password: values.password,
-      },
-      {
-        onSuccess: () => {
-          const admins = (process.env.NEXT_PUBLIC_ADMIN_EMAILS || "")
-            .split(",")
-            .map((s) => s.trim().toLowerCase())
-            .filter(Boolean);
-          const isAdmin = admins.includes(values.email.trim().toLowerCase());
-          router.push(isAdmin ? "/admin" : "/dashboard");
-        },
-        onError: () => {
-          toast.error("E-mail ou senha inválidos.");
-        },
-      },
+      });
+      if (!error) {
+        const admins = (process.env.NEXT_PUBLIC_ADMIN_EMAILS || "")
+          .split(",")
+          .map((s) => s.trim().toLowerCase())
+          .filter(Boolean);
+        const isAdmin = admins.includes(values.email.trim().toLowerCase());
+        router.push(isAdmin ? "/admin" : "/dashboard");
+        return;
+      }
+      lastStatus = error.status ?? 0;
+      // 401/403 = credencial inválida (não re-tenta). 5xx/0 = transitório (re-tenta).
+      if (lastStatus && lastStatus < 500 && lastStatus !== 0) break;
+      await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
+    }
+    toast.error(
+      lastStatus >= 500
+        ? "Instabilidade momentânea. Tente novamente em instantes."
+        : "E-mail ou senha inválidos.",
     );
   };
 
