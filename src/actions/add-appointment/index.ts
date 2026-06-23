@@ -6,7 +6,7 @@ import utc from "dayjs/plugin/utc";
 import { revalidatePath } from "next/cache";
 
 import { db } from "@/db";
-import { appointmentsTable } from "@/db/schema";
+import { appointmentsTable, remindersTable } from "@/db/schema";
 import { protectedWithClinicActionClient } from "@/lib/next-safe-action";
 
 import { getAvailableTimes } from "../get-available-times";
@@ -39,12 +39,27 @@ export const addAppointment = protectedWithClinicActionClient
       .utc()
       .toDate();
 
-    await db.insert(appointmentsTable).values({
-      ...parsedInput,
-      clinicId: ctx.user.clinic.id,
-      date: appointmentDateTime,
-    });
+    const [appointment] = await db
+      .insert(appointmentsTable)
+      .values({
+        ...parsedInput,
+        clinicId: ctx.user.clinic.id,
+        date: appointmentDateTime,
+      })
+      .returning();
+
+    // agenda lembrete automático 24h antes da consulta
+    await db
+      .insert(remindersTable)
+      .values({
+        clinicId: ctx.user.clinic.id,
+        appointmentId: appointment.id,
+        channel: "whatsapp",
+        scheduledFor: dayjs(appointmentDateTime).subtract(24, "hour").toDate(),
+      })
+      .onConflictDoNothing();
 
     revalidatePath("/appointments");
     revalidatePath("/dashboard");
+    revalidatePath("/lembretes");
   });

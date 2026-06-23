@@ -1,1 +1,1 @@
-https://doctor-schedule-oz7u.vercel.app/
+https://dr-schedule-saas.vercel.app/

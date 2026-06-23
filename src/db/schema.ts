@@ -209,6 +209,68 @@ export const appointmentsTableRelations = relations(
   }),
 );
 
+// ===== Prontuário eletrônico (medical records) =====
+export const medicalRecordsTable = pgTable("medical_records", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  clinicId: uuid("clinic_id")
+    .notNull()
+    .references(() => clinicsTable.id, { onDelete: "cascade" }),
+  patientId: uuid("patient_id")
+    .notNull()
+    .references(() => patientsTable.id, { onDelete: "cascade" }),
+  doctorId: uuid("doctor_id").references(() => doctorsTable.id, {
+    onDelete: "set null",
+  }),
+  appointmentId: uuid("appointment_id").references(() => appointmentsTable.id, {
+    onDelete: "set null",
+  }),
+  content: text("content").notNull(), // evolução / anamnese
+  diagnosis: text("diagnosis"), // CID / hipótese diagnóstica
+  prescription: text("prescription"), // prescrição
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+});
+
+export const medicalRecordsTableRelations = relations(
+  medicalRecordsTable,
+  ({ one }) => ({
+    patient: one(patientsTable, {
+      fields: [medicalRecordsTable.patientId],
+      references: [patientsTable.id],
+    }),
+    doctor: one(doctorsTable, {
+      fields: [medicalRecordsTable.doctorId],
+      references: [doctorsTable.id],
+    }),
+  }),
+);
+
+// ===== Lembretes de consulta =====
+export const reminderStatusEnum = pgEnum("reminder_status", [
+  "pending",
+  "sent",
+  "failed",
+  "skipped",
+]);
+
+export const remindersTable = pgTable("reminders", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  clinicId: uuid("clinic_id")
+    .notNull()
+    .references(() => clinicsTable.id, { onDelete: "cascade" }),
+  appointmentId: uuid("appointment_id")
+    .notNull()
+    .references(() => appointmentsTable.id, { onDelete: "cascade" }),
+  channel: text("channel").notNull().default("whatsapp"), // whatsapp | email
+  scheduledFor: timestamp("scheduled_for").notNull(),
+  status: reminderStatusEnum("status").notNull().default("pending"),
+  sentAt: timestamp("sent_at"),
+  error: text("error"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // ===== Billing: catálogo de planos =====
 export const plansTable = pgTable("plans", {
   id: uuid("id").defaultRandom().primaryKey(),

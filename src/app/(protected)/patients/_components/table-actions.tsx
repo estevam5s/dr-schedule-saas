@@ -1,4 +1,5 @@
-import { EditIcon, MoreVerticalIcon, TrashIcon } from "lucide-react";
+import { EditIcon, FileTextIcon, MoreVerticalIcon, TrashIcon } from "lucide-react";
+import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -62,6 +63,12 @@ const PatientsTableActions = ({ patient }: PatientsTableActionsProps) => {
           <DropdownMenuContent>
             <DropdownMenuLabel>{patient.name}</DropdownMenuLabel>
             <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href={`/prontuario/${patient.id}`}>
+                <FileTextIcon />
+                Prontuário
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem onClick={() => setUpsertDialogIsOpen(true)}>
               <EditIcon />
               Editar

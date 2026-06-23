@@ -19,5 +19,8 @@ export const config = {
     "/appointments/:path*",
     "/subscription/:path*",
     "/admin/:path*",
+    "/prontuario/:path*",
+    "/agendamento-online/:path*",
+    "/lembretes/:path*",
   ],
 };

@@ -1,8 +1,10 @@
 "use client";
 
 import {
+  BellRing,
   CalendarDays,
   Gem,
+  Globe,
   LayoutDashboard,
   LogOut,
   ShieldCheck,
@@ -54,6 +56,16 @@ const items = [
     title: "Pacientes",
     url: "/patients",
     icon: UsersRound,
+  },
+  {
+    title: "Agendamento online",
+    url: "/agendamento-online",
+    icon: Globe,
+  },
+  {
+    title: "Lembretes",
+    url: "/lembretes",
+    icon: BellRing,
   },
 ];
 
