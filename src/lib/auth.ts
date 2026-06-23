@@ -96,6 +96,11 @@ export const auth = betterAuth({
         fieldName: "isDemoUser",
         required: false,
       },
+      demoTrialEndsAt: {
+        type: "date",
+        fieldName: "demoTrialEndsAt",
+        required: false,
+      },
     },
   },
   session: {
