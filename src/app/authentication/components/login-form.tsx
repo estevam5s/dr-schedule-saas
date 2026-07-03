@@ -75,11 +75,25 @@ const LoginForm = () => {
   };
 
   const handleGoogleLogin = async () => {
-    await authClient.signIn.social({
-      provider: "google",
-      callbackURL: "/dashboard",
-      scopes: ["email", "profile"],
-    });
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/dashboard",
+        scopes: ["email", "profile"],
+      });
+      // Se o provider não estiver configurado no servidor, better-auth retorna
+      // erro em vez de redirecionar — antes isso falhava em silêncio (o clique
+      // "não fazia nada"). Agora avisamos o usuário.
+      if (error) {
+        toast.error(
+          "Não foi possível iniciar o login com Google agora. Tente novamente ou use e-mail e senha.",
+        );
+      }
+    } catch {
+      toast.error(
+        "Falha ao conectar com o Google. Verifique sua conexão e tente novamente.",
+      );
+    }
   };
 
   return (

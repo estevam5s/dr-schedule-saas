@@ -12,7 +12,9 @@ const FIVE_MINUTES = 5 * 60;
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
-    usePlural: true,
+    // NÃO usar usePlural: os modelName abaixo já são "usersTable"/"sessionsTable"/etc.
+    // (as chaves reais exportadas em src/db/schema). Com usePlural o better-auth
+    // pluralizava para "usersTables" e não achava o modelo → 500 em TODO sign-in.
     schema,
   }),
   socialProviders: {
