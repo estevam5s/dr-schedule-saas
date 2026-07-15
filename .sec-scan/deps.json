@@ -1,0 +1,26 @@
+[
+  {
+    "type": "deps",
+    "severity": "critical",
+    "name": "Deps critical: 1",
+    "note": "npm audit fix"
+  },
+  {
+    "type": "deps",
+    "severity": "high",
+    "name": "Deps high: 8",
+    "note": "npm audit fix"
+  },
+  {
+    "type": "deps",
+    "severity": "medium",
+    "name": "Deps moderate: 11",
+    "note": "npm audit fix"
+  },
+  {
+    "type": "deps",
+    "severity": "low",
+    "name": "Deps low: 1",
+    "note": "npm audit fix"
+  }
+]

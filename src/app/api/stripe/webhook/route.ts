@@ -10,17 +10,22 @@ export const POST = async (request: Request) => {
     throw new Error("Stripe secret key not found");
   }
   const signature = request.headers.get("stripe-signature");
-  if (!signature) throw new Error("Stripe signature not found");
+  if (!signature) return NextResponse.json({ error: "Stripe signature not found" }, { status: 400 });
 
   const text = await request.text();
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
     apiVersion: "2025-05-28.basil",
   });
-  const event = stripe.webhooks.constructEvent(
-    text,
-    signature,
-    process.env.STRIPE_WEBHOOK_SECRET,
-  );
+  let event: Stripe.Event;
+  try {
+    event = stripe.webhooks.constructEvent(
+      text,
+      signature,
+      process.env.STRIPE_WEBHOOK_SECRET,
+    );
+  } catch {
+    return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
+  }
 
   const slugFromPrice = async (priceId?: string | null) => {
     if (!priceId) return undefined;

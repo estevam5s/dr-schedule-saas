@@ -1,202 +1,107 @@
-# Dr. Schedule 🩺📅
+<div align="center">
 
-![Stars](https://img.shields.io/github/stars/Gildaciolopes/doctor-schedule?style=social) ![Forks](https://img.shields.io/github/forks/Gildaciolopes/doctor-schedule?style=social)
+<img src="public/brand-logo.png" alt="Dr. Schedule" width="130" />
 
-**Dr. Schedule** é um Software como Serviço (SaaS) robusto e intuitivo, projetado para simplificar e otimizar o gerenciamento de consultas em clínicas médicas e consultórios.
+# Dr. Schedule — Agendamento e Gestão para Clínicas
 
----
+**Agenda de médicos e pacientes, agendamento online público, lembretes automáticos e assinatura — gestão de clínicas moderna, com login Google e trial demo.**
 
-## 🌟 Sobre o Projeto
+O **Dr. Schedule** é um SaaS de **agendamento e gestão para clínicas**: organiza **médicos**, **pacientes** e **consultas**, oferece **agendamento online público** (o paciente marca sozinho), envia **lembretes automáticos** (cron) e cobra por **assinatura** — com autenticação por e-mail e **Google**, trial demo e painel administrativo.
 
-O Dr. Schedule visa resolver a complexidade no agendamento e gerenciamento de pacientes e médicos, oferecendo uma plataforma centralizada que facilita a organização diária de uma clínica. Com ele, é possível gerenciar horários, informações de pacientes, disponibilidade médica e muito mais, tudo de forma eficiente e integrada.
+🔗 **Produção:** [dr-schedule-saas.vercel.app](https://dr-schedule-saas.vercel.app)
 
----
+<br/>
 
-## ✨ Funcionalidades Principais
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind_CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Radix_UI](https://img.shields.io/badge/Radix_UI-161618?style=for-the-badge&logo=radixui&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
+![Deploy_Vercel](https://img.shields.io/badge/Deploy_Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-- **Gerenciamento Completo (CRUD):**
-  - Médicos
-  - Pacientes
-  - Agendamentos
-- **Dashboard Interativo:** Visualização de dados e métricas importantes da clínica.
-- **Sistema de Autenticação:**
-  - Criação de conta e login seguros.
-  - Login social com Google (OAuth).
-- **Integração com Stripe:** Gerenciamento de assinaturas e pagamentos para o SaaS.
-- **Interface Moderna e Responsiva.**
+</div>
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🎯 O que é o Dr. Schedule
 
-Este projeto foi construído utilizando um stack moderno e eficiente:
+Uma plataforma de **agenda clínica** com página de **agendamento online** para o paciente, lembretes automáticos e gestão de médicos/consultas — reduzindo faltas e trabalho de recepção.
 
-- **Frontend:**
-  - [Next.js](https://nextjs.org/) (v15.3.2) - Framework React para produção.
-  - [React](https://react.dev/) (v19.0.0) - Biblioteca para construção de interfaces de usuário.
-  - [Tailwind CSS](https://tailwindcss.com/) (v4) - Framework CSS utility-first.
-  - [Radix UI](https://www.radix-ui.com/) - Primitivas de UI acessíveis e não estilizadas.
-  - [Lucide React](https://lucide.dev/) - Ícones SVG.
-  - [Shadcn/ui](https://ui.shadcn.com/) (implícito pelo uso de Radix e convenções)
-  - [TanStack Query (React Query)](https://tanstack.com/query/latest) - Gerenciamento de estado de servidor e data fetching.
-  - [TanStack Table (React Table)](https://tanstack.com/table/latest) - Tabelas agnósticas de UI.
-  - [Recharts](https://recharts.org/) - Biblioteca de gráficos para React.
-  - [React Hook Form](https://react-hook-form.com/) - Gerenciamento de formulários.
-  - [Zod](https://zod.dev/) - Validação de esquemas.
-  - [Sonner](https://sonner.emilkowal.ski/) - Notificações toast.
-  - `date-fns` / `dayjs` - Manipulação de datas.
-  - `next-themes` - Gerenciamento de temas (dark/light mode).
-- **Backend & Base de Dados:**
-  - [Next.js API Routes](https://nextjs.org/docs/api-routes/introduction)
-  - [Drizzle ORM](https://orm.drizzle.team/) - ORM TypeScript.
-  - [PostgreSQL](https://www.postgresql.org/) - Banco de dados relacional (recomendado).
-  - [Better Auth](https://github.com/LukyVj/better-auth) - Biblioteca de autenticação.
-  - [Next Safe Action](https://next-safe-action.dev/) - Para Server Actions seguras.
-- **Pagamentos:**
-  - [Stripe](https://stripe.com/) - Plataforma de pagamentos online.
-- **Ferramentas de Desenvolvimento:**
-  - [TypeScript](https://www.typescriptlang.org/)
-  - [ESLint](https://eslint.org/)
-  - [Prettier](https://prettier.io/)
-  - `drizzle-kit` - Ferramenta para migrações com Drizzle.
+## 👥 Para quem serve
 
----
+- **Clínicas e consultórios** que querem agenda organizada.
+- Profissionais que oferecem **agendamento online** ao paciente.
+- Quem quer **lembretes automáticos** para reduzir no-show.
 
-## 🚀 Começando
+## ✨ Funcionalidades
 
-Siga estas instruções para configurar e rodar o projeto em seu ambiente local.
+- **Agendamento online público** — o paciente marca sozinho (`/api/public/available-times`, `/api/public/book`)
+- **Médicos e pacientes** — (`/(protected)/patients`, cadastro de profissionais)
+- **Consultas** — agenda e status (`/(protected)/appointments`, `/(protected)/agendamento-online`)
+- **Lembretes automáticos** — via cron (`/api/cron/reminders`)
+- **Login Google** — OAuth + trial demo (`/api/auth/[...all]`, `update-demo-status`)
+- **Assinatura** — (`/(protected)/subscription`, Stripe)
+- **Admin** — (`/(protected)/admin`)
 
-### Pré-requisitos
+## 🔔 Agendamento online & lembretes
 
-- [Node.js](https://nodejs.org/) (versão LTS recomendada, ex: v20 ou superior)
-- [npm](https://www.npmjs.com/) ou [yarn](https://yarnpkg.com/) ou [pnpm](https://pnpm.io/)
-- Uma instância de banco de dados [PostgreSQL](https://www.postgresql.org/download/) rodando.
-- [Git](https://git-scm.com/)
+O paciente consulta horários (`/api/public/available-times`) e marca (`/api/public/book`) sem login. Um **cron** (`/api/cron/reminders`) dispara lembretes automáticos para reduzir faltas.
 
-### Instalação
+## 🧰 Stack tecnológica
 
-1.  **Clone o repositório:**
+- **Next.js** (App Router) · **React** · **TypeScript**
+- **Tailwind CSS** + **Radix UI**
+- **Supabase** (Postgres, Auth incl. Google) — ou better-auth
+- **Stripe** (assinaturas) · cron (lembretes) · **Vercel**
 
-    ```bash
-    git clone git@github.com:Gildaciolopes/doctor-schedule.git
-    cd doctor-schedule
-    ```
+## 🧭 Rotas principais
 
-2.  **Instale as dependências:**
+- **Público**: `/`, `/authentication`, `/new-subscription`, `/terms`, `/privacy`, `/2fa`
+- **Protegido**: `/dashboard`, `/patients`, `/appointments`, `/agendamento-online`, `/clinic-form`, `/subscription`, `/admin`
+- **API**: `/api/public/available-times`, `/api/public/book`, `/api/cron/reminders`, `/api/auth/[...all]`, `/api/auth/update-demo-status`, `/api/stripe/webhook`, `/api/admin`
 
-    ```bash
-    npm install
-    # ou
-    # yarn install
-    # ou
-    # pnpm install
-    ```
-
-3.  **Configure as Variáveis de Ambiente:**
-
-    - Copie o arquivo `.env.example` para um novo arquivo chamado `.env`:
-      ```bash
-      cp .env.example .env
-      ```
-    - Preencha as variáveis no arquivo `.env` com suas respectivas chaves e URLs. Veja a seção [Variáveis de Ambiente](#variáveis-de-ambiente) para mais detalhes.
-
-4.  **Configure o Banco de Dados (Drizzle ORM):**
-
-    - Certifique-se que sua string de conexão `DATABASE_URL` no arquivo `.env` está correta e apontando para seu banco de dados PostgreSQL.
-    - Execute as migrações do Drizzle para criar o schema no seu banco de dados:
-      ```bash
-      npx drizzle-kit generate # Para gerar os arquivos de migração (se necessário ao modificar o schema)
-      npx drizzle-kit migrate  # Para aplicar as migrações ao banco de dados
-      ```
-      _**Nota:** Verifique a documentação do Drizzle para os comandos exatos de geração e aplicação de migrações (`push` para desenvolvimento rápido ou `generate` + `migrate` para produção). Você pode precisar de `drizzle-kit studio` para visualizar seu schema._
-      _Para um setup inicial, você pode precisar de um comando como `npx drizzle-kit push`._
-
-5.  **Rode o servidor de desenvolvimento:**
-    ```bash
-    npm run dev
-    # ou
-    # yarn dev
-    # ou
-    # pnpm dev
-    ```
-    Abra [http://localhost:3000](http://localhost:3000) no seu navegador para ver o resultado.
-
----
-
-## ⚙️ Variáveis de Ambiente
-
-As seguintes variáveis de ambiente precisam ser configuradas no seu arquivo `.env` para o correto funcionamento da aplicação:
+## 🔐 Variáveis de ambiente
 
 ```env
-# URL da sua base de dados PostgreSQL
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
-
-# Segredos para a autenticação com Better Auth
-BETTER_AUTH_SECRET="[SEU_SEGREDO_COMPLEXO_PARA_BETTER_AUTH]"
-BETTER_AUTH_URL="http://localhost:3000" # Ou a URL de produção
-
-# Credenciais do Google OAuth para login social
-GOOGLE_CLIENT_ID="[SEU_GOOGLE_CLIENT_ID]"
-GOOGLE_CLIENT_SECRET="[SEU_GOOGLE_CLIENT_SECRET]"
-
-# Chaves do Stripe
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY="[SUA_CHAVE_PUBLICAVEL_STRIPE]"
-STRIPE_SECRET_KEY="[SUA_CHAVE_SECRETA_STRIPE]"
-STRIPE_ESSENTIAL_PLAN_PRICE_ID="[ID_DO_PRECO_DO_PLANO_ESSENCIAL_NO_STRIPE]"
-STRIPE_WEBHOOK_SECRET="[SEU_WEBHOOK]" # Use `npm run stripe:listen:dev` para obter um durante o desenvolvimento
-NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL="[URL_DO_SEU_PORTAL_DO_CLIENTE_STRIPE]"
-
-# URL pública da sua aplicação
-NEXT_PUBLIC_APP_URL="http://localhost:3000" # Ou a URL de produção
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+STRIPE_SECRET_KEY=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+CRON_SECRET=...
 ```
 
-**Importante:** Nunca exponha suas chaves secretas e credenciais em repositórios públicos. O arquivo `.env` deve ser incluído no seu `.gitignore`.
-
----
-
-## 📖 Uso
-
-Após a instalação e configuração completa:
-
-1.  Acesse a aplicação no seu navegador (normalmente `http://localhost:3000`).
-2.  Crie uma conta ou faça login (inclusive com Google).
-3.  Realize a assinatura de algum plano para usufruir do sistema. (utilize modo de testes da stripe para prosseguir em desenvolvimento).
-4.  Crie sua própria clínica no sistema.
-5.  Explore as funcionalidades de gerenciamento de médicos, pacientes e agendamentos.
-6.  Acesse o dashboard para visualizar informações relevantes.
-
-Para testar a integração com Stripe em desenvolvimento, você pode usar o comando:
+## ▶️ Como rodar localmente
 
 ```bash
-npm run stripe:listen:dev
+npm install\ncp .env.example .env.local   # preencha as variáveis\nnpm run dev
 ```
 
-Isso irá encaminhar os webhooks do Stripe para sua aplicação local.
+## 📜 Scripts
+
+| Script | Ação |\n|---|---|\n| `npm run dev` | desenvolvimento |\n| `npm run build` | build de produção |\n| `npm run start` | sobe o build |\n| `npm run lint` | lint |
+
+## 🛡️ Segurança
+
+- Autenticação e isolamento de dados por conta (RLS no Supabase).\n- Webhooks de pagamento assinados; chave `service_role` restrita ao servidor.\n- 2FA quando disponível e boas práticas de headers/CSP.
+
+## 🗺️ Roadmap
+
+- Confirmação por WhatsApp
+- Teleconsulta integrada
+- Fila de espera e encaixe
+- Multi-unidade
+
+## 📄 Licença
+
+Projeto proprietário. Todos os direitos reservados ao autor.
 
 ---
 
-## 🤝 Contribuindo
-
-Contribuições são o que fazem a comunidade open source um lugar incrível para aprender, inspirar e criar. Qualquer contribuição que você fizer será **muito bem-vinda**.
-
-Se você tem alguma sugestão para melhorar este projeto, por favor, faça um fork do repositório e crie um pull request. Você também pode simplesmente abrir uma issue com a tag "enhancement".
-Não se esqueça de dar uma estrela ao projeto! Obrigado novamente! ⭐
-
-1.  Faça um Fork do projeto (`https://github.com/Gildaciolopes/doctor-schedule/fork`)
-2.  Crie sua Feature Branch (`git checkout -b feature/AmazingFeature`)
-3.  Adicione suas mudanças (`git add .`)
-4.  Comite suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-5.  Faça o Push para a Branch (`git push origin feature/AmazingFeature`)
-6.  Abra um Pull Request
-
-As Pull Requests serão revisadas e, se alinhadas com os objetivos do projeto, poderão ser incorporadas.
-
----
-
-## Gildácio Lopes
-
-## 📞 Contato
-
-Gildácio Lopes - contato.gildaciolopes@gmail.com
-
-Deploy do projeto: https://doctor-schedule-oz7u.vercel.app
+<div align="center">
+Feito com ❤ · <a href="https://dr-schedule-saas.vercel.app">dr-schedule-saas.vercel.app</a>
+</div>

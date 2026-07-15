@@ -60,9 +60,9 @@ export const createStripeCheckout = protectedActionClient
       cancel_url: `${appUrl}/subscription?canceled=1`,
       allow_promotion_codes: true,
       subscription_data: {
-        metadata: { userId: ctx.user.id, slug: plan.slug, cycle: parsedInput.cycle },
+        metadata: { userId: ctx.user.id, slug: plan.slug, cycle: parsedInput.cycle, app: "drschedule" },
       },
-      metadata: { userId: ctx.user.id, slug: plan.slug, cycle: parsedInput.cycle },
+      metadata: { userId: ctx.user.id, slug: plan.slug, cycle: parsedInput.cycle, app: "drschedule" },
       line_items: [{ price, quantity: 1 }],
     });
 

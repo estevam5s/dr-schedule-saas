@@ -1,4 +1,6 @@
 import "./globals.css";
+import ChatWidgetMount from "@/components/ChatWidgetMount";
+import { ScrollFX } from "@/components/scroll-fx";
 
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
     template: "Doctor Schecule - %s",
   },
   description: "Gerencie as consultas da sua clínica de forma ágil",
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: "/brand-logo.png", shortcut: "/brand-logo.png", apple: "/brand-logo.png" },
   keywords: [
     "agendamento de consultas",
     "gestão de clínic",
@@ -70,14 +72,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <body className={`${poppins.variable} antialiased`}>
+      <body className={`${poppins.variable} antialiased`}><ScrollFX />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ReactQueryProvider>
             <NuqsAdapter>{children}</NuqsAdapter>
           </ReactQueryProvider>
           <Toaster richColors position="bottom-center" theme="light" />
         </ThemeProvider>
-      </body>
+      <ChatWidgetMount appName="Dr. Schedule" accent="#0ea5e9" /></body>
     </html>
   );
 }

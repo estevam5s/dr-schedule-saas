@@ -1,9 +1,9 @@
 import { headers } from "next/headers";
 
 import { DemoUserHandler } from "@/components/demo-user-handler";
+import { TfaGuard } from "@/components/TfaGuard";
 import { TrialExpiredBanner } from "@/components/trial-expired-banner";
 import { TrialNotification } from "@/components/trial-notification";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { auth } from "@/lib/auth";
 
 import { AppSidebar } from "./_components/app-sidebar";
@@ -18,11 +18,11 @@ export default async function Layout({
   });
 
   return (
-    <SidebarProvider>
+    <div className="flex min-h-svh w-full bg-background">
+      <TfaGuard email={session?.user?.email} />
       <DemoUserHandler />
       <AppSidebar />
-      <main className="w-full">
-        <SidebarTrigger />
+      <main className="min-w-0 flex-1">
         {session?.user && (
           <>
             <TrialExpiredBanner
@@ -39,6 +39,6 @@ export default async function Layout({
         )}
         {children}
       </main>
-    </SidebarProvider>
+    </div>
   );
 }
