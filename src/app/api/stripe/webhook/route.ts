@@ -4,6 +4,7 @@ import Stripe from "stripe";
 
 import { db } from "@/db";
 import { plansTable, subscriptionsTable, usersTable } from "@/db/schema";
+import { sendEmail, emails } from "@/lib/email";
 
 export const POST = async (request: Request) => {
   if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
@@ -108,6 +109,23 @@ export const POST = async (request: Request) => {
           .update(usersTable)
           .set({ plan: null, stripeSubscriptionId: null })
           .where(eq(usersTable.id, userId));
+        // notifica o usuário do cancelamento
+        const [u] = await db.select().from(usersTable).where(eq(usersTable.id, userId)).limit(1);
+        if (u?.email) await sendEmail({ to: u.email, ...emails.cancellation() });
+      }
+      break;
+    }
+    case "invoice.payment_failed": {
+      // dunning: assinatura cancelada/suspensa por falha de pagamento
+      const inv = event.data.object as Stripe.Invoice;
+      const customerId = (inv.customer as string) || null;
+      if (customerId) {
+        const [u] = await db
+          .select()
+          .from(usersTable)
+          .where(eq(usersTable.stripeCustomerId, customerId))
+          .limit(1);
+        if (u?.email) await sendEmail({ to: u.email, ...emails.dunning() });
       }
       break;
     }

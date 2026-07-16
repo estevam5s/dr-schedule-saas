@@ -38,6 +38,13 @@ export const auth = betterAuth({
             },
           };
         },
+        // Notifica por e-mail quando uma nova conta é criada.
+        after: async (user) => {
+          try {
+            const { sendEmail, emails } = await import("@/lib/email");
+            if (user?.email) await sendEmail({ to: user.email, ...emails.welcome(user.name ?? undefined) });
+          } catch {}
+        },
       },
     },
   },
