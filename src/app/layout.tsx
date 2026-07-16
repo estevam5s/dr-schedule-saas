@@ -8,6 +8,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { CookieConsent } from "@/components/cookie-consent";
 import { ReactQueryProvider } from "@/providers/react-query";
 
 const poppins = Poppins({
@@ -22,8 +23,36 @@ export const metadata: Metadata = {
     default: "Doctor Schedule - Sistema de Agendamento",
     template: "Doctor Schecule - %s",
   },
-  description: "Gerencie as consultas da sua clínica de forma ágil",
+  description:
+    "Doctor Schedule é o sistema completo para clínicas e consultórios: agendamento online, prontuário eletrônico, lembretes automáticos e relatórios — ágil, seguro e em conformidade com a LGPD.",
+  metadataBase: new URL("https://dr-schedule-saas.vercel.app"),
+  applicationName: "Doctor Schedule",
+  manifest: "/manifest.webmanifest",
   icons: { icon: "/brand-logo.png", shortcut: "/brand-logo.png", apple: "/brand-logo.png" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "https://dr-schedule-saas.vercel.app",
+    siteName: "Doctor Schedule",
+    title: "Doctor Schedule — Sistema de Agendamento para Clínicas",
+    description:
+      "Agendamento online, prontuário eletrônico, lembretes automáticos e relatórios para clínicas e consultórios. Seguro e em conformidade com a LGPD.",
+    images: [
+      {
+        url: "/brand-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Doctor Schedule — Sistema de Agendamento",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Doctor Schedule — Sistema de Agendamento para Clínicas",
+    description:
+      "Agendamento online, prontuário eletrônico e lembretes automáticos para a sua clínica.",
+    images: ["/brand-logo.png"],
+  },
   keywords: [
     "agendamento de consultas",
     "gestão de clínic",
@@ -61,7 +90,7 @@ export const metadata: Metadata = {
     "prontuário eletrônico",
   ],
   authors: [
-    { name: "Gildácio Lopes", url: "https://gildaciolopes.netlify.app" },
+    { name: "Estevam Souza", url: "https://www.linkium.me" },
   ],
 };
 
@@ -79,7 +108,8 @@ export default function RootLayout({
           </ReactQueryProvider>
           <Toaster richColors position="bottom-center" theme="light" />
         </ThemeProvider>
-      <ChatWidgetMount appName="Dr. Schedule" accent="#0ea5e9" /></body>
+      <ChatWidgetMount appName="Dr. Schedule" accent="#0ea5e9" />
+        <CookieConsent /></body>
     </html>
   );
 }
