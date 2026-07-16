@@ -6,6 +6,7 @@ import Header from "@/components/header";
 import Hero from "@/components/hero";
 import PricingSection from "@/components/pricing-section";
 import Testimonials from "@/components/testimonials";
+import { FeedbackWidget } from "@/components/feedback-widget";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +36,9 @@ const HomePage = () => {
 
       {/* Footer */}
       <Footer />
+
+      {/* Feedback flutuante */}
+      <FeedbackWidget />
     </div>
   );
 };
