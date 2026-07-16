@@ -20,7 +20,7 @@ const Header = () => {
     <header className="dark:bg-card/80 fixed top-0 z-50 w-full border-b border-gray-200/20 bg-white/90 shadow-sm backdrop-blur-md">
       <nav className="container mx-auto flex items-center justify-between px-6 py-4">
         <Link href="/">
-          <img src="/brand-logo.png" alt="dr.schedule" className="h-10 w-10 rounded-lg object-contain" />
+          <img src="/brand-logo.png" alt="dr.schedule" style={{ height: "var(--logo-site, 2.5rem)", width: "var(--logo-site, 2.5rem)" }} className="rounded-lg object-contain" />
         </Link>
 
         <div className="hidden items-center space-x-8 md:flex">
@@ -88,7 +88,7 @@ const Header = () => {
         <div className="dark:bg-card fixed inset-0 z-50 flex min-h-dvh w-full flex-col bg-white px-6 py-4 md:hidden">
           <div className="flex items-center justify-between">
             <Link href="/" onClick={() => setIsMenuOpen(false)}>
-              <img src="/brand-logo.png" alt="dr.schedule" className="h-9 w-9 rounded-lg object-contain" />
+              <img src="/brand-logo.png" alt="dr.schedule" style={{ height: "var(--logo-site, 2.25rem)", width: "var(--logo-site, 2.25rem)" }} className="rounded-lg object-contain" />
             </Link>
             <button onClick={() => setIsMenuOpen(false)} aria-label="Fechar menu" className="grid size-12 place-items-center rounded-full text-gray-700 hover:bg-gray-100 dark:text-white">
               <X className="h-8 w-8" strokeWidth={2.5} />

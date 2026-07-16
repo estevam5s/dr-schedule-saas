@@ -9,6 +9,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { CookieConsent } from "@/components/cookie-consent";
+import { getBrandSettings } from "@/lib/brand-settings";
 import { ReactQueryProvider } from "@/providers/react-query";
 
 const poppins = Poppins({
@@ -94,14 +95,18 @@ export const metadata: Metadata = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const brand = await getBrandSettings();
+  const brandVars = `:root{--logo-site:${brand.logo_site_px}px;--logo-login:${brand.logo_login_px}px;--logo-dashboard:${brand.logo_dashboard_px}px;--logo-admin:${brand.logo_admin_px}px;}`;
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <body className={`${poppins.variable} antialiased`}><ScrollFX />
+      <body className={`${poppins.variable} antialiased`}>
+        <style dangerouslySetInnerHTML={{ __html: brandVars }} />
+        <ScrollFX />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ReactQueryProvider>
             <NuqsAdapter>{children}</NuqsAdapter>
