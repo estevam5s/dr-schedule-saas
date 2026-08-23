@@ -211,6 +211,7 @@ export function AnimatedAuthForm({
   googleLabel = "Continuar com Google",
   footer,
   beforeForm,
+  afterFields,
 }: {
   accent?: string;
   title: string;
@@ -225,6 +226,7 @@ export function AnimatedAuthForm({
   googleLabel?: string;
   footer?: ReactNode;
   beforeForm?: ReactNode;
+  afterFields?: ReactNode;
 }) {
   const [visible, setVisible] = useState(false);
 
@@ -305,6 +307,8 @@ export function AnimatedAuthForm({
             </BoxReveal>
           </div>
         ))}
+
+        {afterFields && <BoxReveal width="100%">{afterFields}</BoxReveal>}
 
         <BoxReveal width="100%">
           <button

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
+import { loadTurnstile, ensureHuman, TURNSTILE_SITE_KEY } from "@/lib/turnstile-client";
 import {
   ArrowLeft,
   Stethoscope,
@@ -49,6 +50,8 @@ export default function AnimatedAuthClient({ defaultTab }: { defaultTab: "login"
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
 
+  useEffect(() => { loadTurnstile(); }, []);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -56,6 +59,9 @@ export default function AnimatedAuthClient({ defaultTab }: { defaultTab: "login"
       setError("Preencha os campos (senha com no mínimo 8 caracteres).");
       return;
     }
+    // anti-bot (Turnstile) — valida no servidor antes de autenticar
+    const human = await ensureHuman();
+    if (!human.ok) { setError(human.reason ?? "Verificação anti-robô falhou."); return; }
     setLoading(true);
     if (isSignup && isDemo) localStorage.setItem("isDemoUser", "true");
 
@@ -151,6 +157,11 @@ export default function AnimatedAuthClient({ defaultTab }: { defaultTab: "login"
         submitLabel={isSignup ? (isDemo ? "Começar teste grátis" : "Criar conta") : "Entrar"}
         beforeForm={tabs}
         fields={fields}
+        afterFields={
+          TURNSTILE_SITE_KEY ? (
+            <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" data-language="pt-br" data-size="flexible" />
+          ) : undefined
+        }
         footer={
           <p>
             <Link href="/" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/70">

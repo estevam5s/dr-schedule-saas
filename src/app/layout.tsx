@@ -1,5 +1,4 @@
 import "./globals.css";
-import ChatWidgetMount from "@/components/ChatWidgetMount";
 import { ScrollFX } from "@/components/scroll-fx";
 
 import type { Metadata } from "next";
@@ -12,6 +11,7 @@ import { CookieConsent } from "@/components/cookie-consent";
 import { getBrandSettings } from "@/lib/brand-settings";
 import { ReactQueryProvider } from "@/providers/react-query";
 
+import ChatwootLoader from "./ChatwootLoader";
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
@@ -113,8 +113,9 @@ export default async function RootLayout({
           </ReactQueryProvider>
           <Toaster richColors position="bottom-center" theme="light" />
         </ThemeProvider>
-      <ChatWidgetMount appName="Dr. Schedule" accent="#0ea5e9" />
-        <CookieConsent /></body>
+      
+        <CookieConsent />        <ChatwootLoader />
+      </body>
     </html>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { MessageSquarePlus, X, Send, CheckCircle2, Loader2 } from "lucide-react";
 
 const TYPES = [
@@ -17,6 +18,17 @@ export function FeedbackWidget() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [mounted, setMounted] = useState(false);
+  const [show, setShow] = useState(false);
+  const [enter, setEnter] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+    let dismissed = false;
+    try { dismissed = !!localStorage.getItem("feedback-dismissed"); } catch {}
+    if (dismissed) return;
+    const t = setTimeout(() => { setShow(true); setTimeout(() => setEnter(true), 60); }, 4000);
+    return () => clearTimeout(t);
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -46,7 +58,9 @@ export function FeedbackWidget() {
     }
   }
 
-  return (
+  if (!mounted || !show) return null;
+
+  return createPortal(
     <>
       <button
         onClick={() => setOpen(true)}
@@ -118,6 +132,7 @@ export function FeedbackWidget() {
           </div>
         </div>
       )}
-    </>
+    </>,
+    document.body,
   );
 }
